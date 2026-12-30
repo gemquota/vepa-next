@@ -22,12 +22,33 @@ const el = {
   particles: null,
   species: null,
   tick: null,
+  status: null,
 };
+
+// First-run status from actual stats only: no stats yet = initialising,
+// stats with zero particles = legitimately empty, otherwise active.
+// Paused/failed are not inferred here — HUD has no authoritative signal.
+export const simStatusFor = (seen, particleCount) => {
+  if (!seen) return { state: 'initialising', text: 'Initialising simulation…' };
+  if (!particleCount) return { state: 'empty', text: 'Empty simulation — no particles yet. Open Setup to add species or tap Chaos.' };
+  return { state: 'active', text: '' };
+};
+
+function setSimStatus(seen, particleCount) {
+  if (!el.status) return;
+  const { state, text } = simStatusFor(seen, particleCount);
+  if (el.status.dataset.state === state) return;
+  el.status.dataset.state = state;
+  el.status.textContent = text;
+  el.status.hidden = state === 'active';
+}
 
 function readEl() {
   el.particles = document.getElementById('hud-particles');
   el.species = document.getElementById('hud-species');
   el.tick = document.getElementById('hud-tick');
+  el.status = document.getElementById('sim-status');
+  setSimStatus(false, 0);
   if (el.particles) {
     el.particles.classList.add('hud-particles');
     el.particles.dataset.count = '—';
@@ -72,6 +93,7 @@ export function createHUD(bus) {
 
   // Keep labels visible and update their values only when the underlying stat changes.
   const updateStats = (particleCount, speciesCount, t) => {
+    if (particleCount !== undefined) setSimStatus(true, particleCount);
     if (particleCount !== undefined && particleCount !== lastParticlesShown && el.particles) {
       lastParticlesShown = particleCount;
       const hue = (particleCount * 11) % 360;

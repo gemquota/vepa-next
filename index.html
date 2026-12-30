@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VEPA4 — Integrated Intelligence</title>
     <link rel="stylesheet" href="./style.css">
 </head>
@@ -18,13 +18,13 @@
             <!-- TOP TOOLBAR -->
             <div id="top-toolbar">
                 <div class="toolbar-left">
-                    <button id="play-pause-btn" class="sq-btn active" title="Play/Pause">⏸</button>
+                    <button id="play-pause-btn" class="sq-btn active" title="Play/Pause" aria-label="Play or pause simulation">⏸</button>
                 </div>
                 <div class="toolbar-center">
                     <span id="hud-particles" class="hud-item hud-population-orb" role="status" aria-label="Particle population loading" data-label="PARTICLES" title="Live particle population"></span>
                     <span id="hud-species" class="hud-item hud-species" role="status" aria-label="Species loading">SPECIES —</span>
-                    <span id="hud-tick" class="hud-item hud-tick-compact" role="status" aria-label="Tick telemetry loading" style="white-space: pre-line; line-height: 1.05;">0
-0.0 TPS · 0.0 FPS</span>
+                    <span id="hud-tick" class="hud-item hud-tick-compact" role="status" aria-label="Tick telemetry loading" style="white-space: pre-line; line-height: 1.05;">Initialising…
+— TPS · — FPS</span>
                 </div>
                 <div class="toolbar-right">
                     <button id="chaos-btn" class="sq-btn toolbar-gesture-btn" title="Chaos: tap to randomize, hold for settings" aria-label="Chaos: tap to randomize, hold for settings">☢️</button>
@@ -34,6 +34,7 @@
                 </div>
             </div>
 
+            <div id="sim-status" role="status" aria-live="polite" data-state="initialising">Initialising simulation…</div>
             <!-- BOTTOM DRAWER -->
             <div id="drawer-container">
                 <div id="drawer-resize-handle" title="Drag to resize drawer" aria-label="Resize drawer"></div>
@@ -45,7 +46,7 @@
                         <button class="tab-btn" data-tab="tab-data" title="Data" aria-label="Data">📊</button>
                         <button id="drawer-zoom-in" class="tab-btn drawer-zoom-btn" title="Zoom in" aria-label="Zoom in">+</button>
                         <button id="drawer-hide-btn" class="tab-btn drawer-hide-btn" title="Hide drawer" aria-label="Hide drawer">▼</button>
-                        <button id="drawer-minimize-btn" class="tab-btn drawer-minimize-btn" title="Minimize drawer" aria-expanded="true">▁</button>
+                        <button id="drawer-minimize-btn" class="tab-btn drawer-minimize-btn" title="Minimize drawer" aria-label="Minimize drawer" aria-expanded="true">▁</button>
                     </div>
 
                     <div id="tab-data" class="tab-content">

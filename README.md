@@ -15,7 +15,7 @@ This README body below is the upstream v9.3.5 product README.
 ## Versioning & Commits
 
 - **Product:** **VEPA4**; versions use **`major.minor.build`** (npm-semver-native) —
-  current version: **9.3.4** (legacy label `4.9.37`; release/deployment state is in `CHANGELOG.md`). Retroactive mapping of the v4 line:
+  current version: **9.3.5** (legacy label `4.9.38`; release/deployment state is in `CHANGELOG.md`). Retroactive mapping of the v4 line:
   old `4.M.N` → `M.N.0`; see `CHANGELOG.md` and `AGENTS.md` §10.4.
 - **Commits:** [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
   — `<type>(<scope>): <description>`, release commits `chore(release): v7.0.0`,

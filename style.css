@@ -4433,3 +4433,8 @@ input[type='range']:focus-visible::-moz-range-thumb {
   .launch-check-row { grid-template-columns: 20px minmax(65px,auto); }
   .launch-check-row small { grid-column: 2 / -1; }
 }
+
+/* Card 36 first-run status: visible only while initialising/empty. */
+#sim-status{position:absolute;top:72px;left:8px;z-index:11;max-width:min(340px,calc(100vw - 16px));padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-panel);color:var(--text-secondary);font:12px/1.4 var(--font-mono,monospace)}
+#sim-status[hidden]{display:none}
+:focus-visible{outline:3px solid var(--accent-cyan,#22d3ee);outline-offset:2px}
