@@ -68,8 +68,8 @@ export function upsertRelationship(graph, input = {}) {
   if (typeof type !== 'string' || !type.trim()) throw new TypeError('relationship type is required');
   if (typeof directed !== 'boolean') throw new TypeError('directed must be boolean');
   finiteNonNegative(tick, 'tick');
-  finiteNonNegative(decay, 'decay');
-  if (!Number.isFinite(strength) || strength < 0 || strength > 1) throw new RangeError('strength must be in [0, 1]');
+  if (decay !== undefined) finiteNonNegative(decay, 'decay');
+  if (strength !== undefined && (!Number.isFinite(strength) || strength < 0 || strength > 1)) throw new RangeError('strength must be in [0, 1]');
   if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) throw new TypeError('metadata must be an object');
   const [a, b] = directed || compareIds(source, target) <= 0 ? [source, target] : [target, source];
   const key = edgeKey(source, target, type, directed);
